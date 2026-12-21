@@ -1,0 +1,41 @@
+Очистка стенда Artifactory — 2026-12-21 04:37:59
+Корень репозитория: /home/root/Artifactory
+
+=== Шаг 1. Проверка Docker ===
+✔  Docker работает: 29.10.2
+
+=== Шаг 2. Остановка проекта из docker-compose.yml ===
+✔  Compose-проект остановлен, тома удалены.
+
+=== Шаг 3. Поиск старых контейнеров Artifactory/JFrog ===
+✔  Старых контейнеров по именам artifactory/jfrog не найдено.
+
+=== Шаг 4. Поиск и удаление томов с данными ===
+✔  Томов artifactory/jfrog не найдено.
+
+=== Шаг 5. Очистка сетей лаборатории ===
+✔  Профильных сетей не найдено.
+✔  Висячие сети удалены.
+
+=== Шаг 6. Образы JFrog ===
+✔  Образов artifactory/jfrog не найдено.
+⚠  Образ postgres (~200–300 МБ) не трогаю: под него может быть завязано что-то ещё.
+⚠  Если нужен — удалите вручную: docker rmi postgres:<версия>
+
+=== Шаг 7. Проверка портов 8082 и 8081 ===
+✔  Порт 8082 свободен.
+✔  Порт 8081 свободен.
+
+=== Шаг 8. Итоговое состояние ===
+NAMES      STATUS                    IMAGE
+demo-app   Exited (137) 2 days ago   localhost:8081/docker/mokarski/pipeline-lab:0.1.0
+DRIVER    VOLUME NAME
+local     pipeline-lab-students_postgres_data
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          4         1         464.9MB   332.6MB (71%)
+Containers      1         0         164.5kB   164.5kB (100%)
+Local Volumes   1         0         75.78MB   75.78MB (100%)
+Build Cache     0         0         0B        0B
+
+Очистка завершена. Теперь можно запускать: bash task01-run.sh
+Лог сохранён: /home/root/Artifactory/report/00-cleanup.log

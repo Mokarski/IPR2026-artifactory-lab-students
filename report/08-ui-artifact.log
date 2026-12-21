@@ -1,0 +1,38 @@
+=== Задание 8. Артефакт в интерфейсе ===
+Дата: 2026-12-21 06:49:08
+Хост: http://localhost:8081
+
+Ручные шаги в браузере (http://localhost:8082):
+
+  1. Application (иконка кубика) -> Artifactory -> Artifacts
+  2. Раскройте дерево: myapp-local -> myapp -> 1.0.0 -> myapp-1.0.0.tar.gz
+  3. Кликните на файл: справа панель с размером, автором загрузки (admin) и вкладкой Checksums.
+
+Сделайте скриншот панели файла с контрольными суммами — в отчёт (report/08-ui-artifact.png).
+
+### Сверка: checksum, который хранит Artifactory
+$ curl -u admin:*** http://localhost:8081/artifactory/api/storage/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz
+{
+  "repo" : "myapp-local",
+  "path" : "/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "created" : "2026-12-21T11:45:35.408Z",
+  "createdBy" : "admin",
+  "lastModified" : "2026-12-21T11:45:35.408Z",
+  "modifiedBy" : "admin",
+  "lastUpdated" : "2026-12-21T11:45:35.662Z",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "206",
+  "checksums" : {
+    "sha1" : "17afb58d76c55358d6265a60ede503250b712344",
+    "md5" : "742ee731d19d1742795ebbc4a097c2a5",
+    "sha256" : "835fbc596861a7831d4c86cef9dbcfb23b824f68a0ed2ecac676dde1d499e767"
+  },
+  "originalChecksums" : {
+    "sha256" : "835fbc596861a7831d4c86cef9dbcfb23b824f68a0ed2ecac676dde1d499e767"
+  },
+  "uri" : "http://localhost:8081/artifactory/api/storage/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz"
+}
+
+SHA-256 из API: 835fbc596861a7831d4c86cef9dbcfb23b824f68a0ed2ecac676dde1d499e767
+Сравните его с суммой на вкладке Checksums в интерфейсе — должны совпадать посимвольно.

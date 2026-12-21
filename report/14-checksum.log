@@ -1,0 +1,29 @@
+=== Задание 14. Загрузка с проверкой суммы ===
+Дата: 2026-12-21 07:03:34
+Хост: http://localhost:8081
+
+### Шаг 1. Считаем сумму архива
+$ shasum -a 256 myapp-1.0.1.tar.gz
+539bb844cae05ff3eefa892eb20c0dbe8e5192ef91ce5894a7a468063eae7b07
+
+### Шаг 3. Загрузка с ВЕРНОЙ суммой (заголовок X-Checksum-Sha256)
+$ curl -u admin:*** -T myapp-1.0.1.tar.gz -H "X-Checksum-Sha256: <сумма>" http://localhost:8081/artifactory/myapp-local/myapp/1.0.1-checked/myapp-1.0.1.tar.gz
+HTTP-код: 201   (ожидаем 201 — файл принят)
+
+### Шаг 4. Загрузка со СЛОМАННОЙ суммой
+$ curl -u admin:*** -T myapp-1.0.1.tar.gz -H "X-Checksum-Sha256: 0000" http://localhost:8081/artifactory/myapp-local/myapp/1.0.1-checked/myapp-1.0.1.tar.gz
+HTTP-код: 409   (ожидаем 409 — несовпадение контрольной суммы)
+
+{
+  "errors" : [ {
+    "status" : 409,
+    "message" : "Checksum policy 'LocalRepoChecksumPolicy: CLIENT' rejected the artifact 'myapp-local:myapp/1.0.1-checked/myapp-1.0.1.tar.gz'. Checksums info: ChecksumsInfo{checksums={SHA-1=ChecksumInfo{type=SHA-1, original='null', actual='7598a2e957463ce95c00260c2f7a73c7f0110013'}, MD5=ChecksumInfo{type=MD5, original='null', actual='9cd2bfcbb463f1cad6ae0e224487a6b0'}, SHA-256=ChecksumInfo{type=SHA-256, original='0000', actual='539bb844cae05ff3eefa892eb20c0dbe8e5192ef91ce5894a7a468063eae7b07'}}}"
+  } ]
+}
+
+### Проверяем: в хранилище лежит файл с ХОРОШЕЙ суммой
+$ curl -u admin:*** .../api/storage/myapp-local/myapp/1.0.1-checked/myapp-1.0.1.tar.gz | grep sha256
+На сервере: 539bb844cae05ff3eefa892eb20c0dbe8e5192ef91ce5894a7a468063eae7b07
+РЕЗУЛЬТАТ: на сервере именно исходная сумма — битый файл не принят.
+
+ИТОГ: верная сумма -> 201, неверная -> 409. Так CI ловит файлы, побившиеся при передаче.

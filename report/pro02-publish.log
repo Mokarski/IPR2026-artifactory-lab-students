@@ -1,0 +1,24 @@
+=== Pro 2. publish.sh — скрипт публикации ===
+Дата: 2026-12-21 08:48:28
+Хост: http://localhost:8081/artifactory
+
+Пароль администратора Artifactory (из задания 3): 
+### Шаг 1. Упаковка (пропуск 2 — команда упаковки из задания 6)
+$ tar -czf myapp-1.0.5.tar.gz -C ./task06-build-app/myapp .
+-rw-rw-r-- 213 myapp-1.0.5.tar.gz
+
+### Шаг 2. Публикация
+$ curl -u admin:*** -T myapp-1.0.5.tar.gz http://localhost:8081/artifactory/myapp-local/myapp/1.0.5/myapp-1.0.5.tar.gz
+HTTP-код: 201
+
+    "repo" : "myapp-local",
+    "path" : "/myapp/1.0.5/myapp-1.0.5.tar.gz",
+    "size" : "213",
+РЕЗУЛЬТАТ: опубликовано myapp-local/myapp/1.0.5/myapp-1.0.5.tar.gz
+
+### Шаг 3 (бонус). Доказываем, что артефакт доехал целым
+  локально:  539bb844cae05ff3eefa892eb20c0dbe8e5192ef91ce5894a7a468063eae7b07
+  на сервере: 539bb844cae05ff3eefa892eb20c0dbe8e5192ef91ce5894a7a468063eae7b07
+Целостность подтверждена.
+
+Готово. В отчёт: этот скрипт и вывод успешного запуска.

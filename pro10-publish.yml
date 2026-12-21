@@ -1,0 +1,54 @@
+# Pro 10. Настоящий CI: GitHub Actions.
+# Файл кладётся в репозиторий по пути .github/workflows/publish.yml
+# Сервер и пароль берутся из Settings -> Secrets репозитория:
+#   ARTIFACTORY_URL — адрес сервера (например http://10.128.2.204:8081)
+#   ART_PASSWORD     — пароль администратора (вспомните pro05: пароль не хранят в коде)
+name: publish
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Пропуск 1: команда упаковки каталога myapp в архив (как в задании 6).
+      # Версию берём из файла myapp/VERSION.
+      - name: Pack
+        run: |
+          VER=$(cat myapp/VERSION)
+          tar -czf myapp-$VER.tar.gz -C myapp .
+          echo "VER=$VER" >> "$GITHUB_ENV"
+
+      # Пропуск 2: флаг curl для загрузки файла — -T (или --upload-file).
+      - name: Upload to Artifactory
+        run: |
+          CODE=$(curl -s -o upload.json -w '%{http_code}' \
+            -u "admin:${{ secrets.ART_PASSWORD }}" \
+            -T myapp-$VER.tar.gz \
+            "${{ secrets.ARTIFACTORY_URL }}/artifactory/myapp-local/myapp/$VER/myapp-$VER.tar.gz")
+          echo "HTTP-код: $CODE"
+          cat upload.json
+
+      # Пропуск 3: код успешной загрузки — 201 (тот же, что видели в заданиях 7 и 14).
+      - name: Check result
+        run: |
+          if [ "$CODE" != "201" ]; then
+            echo "Ошибка публикации: HTTP $CODE"
+            exit 1
+          fi
+          echo "Опубликовано: myapp/$VER"
+
+# Как это работает:
+#   on: push    — триггер: запуск при каждом пуше в ветку main;
+#   runs-on     — на какой машине выполняется (ubuntu-latest);
+#   steps       — те же шаги, что вы делали в терминале руками.
+#
+# Ответ на вопрос отчёта — чем запуск в CI отличается от запуска publish.sh у себя:
+#   CI запускает пайплайн на чистой, известной среде при каждом пуше, по одним и тем
+#   же шагам — результат воспроизводим, а пароли не сидят в команде на экране.
+#   Локальный запуск зависит от вашей машины и вашего настроения ("у меня работало").

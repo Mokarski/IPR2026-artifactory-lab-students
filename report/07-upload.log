@@ -1,0 +1,36 @@
+=== Задание 7. Публикация артефакта ===
+Дата: 2026-12-21 06:45:34
+Хост: http://localhost:8081
+
+### Шаг 1. Копируем архив из задания 6
+total 20
+drwxr-xr-x  2 root root 4096 Dec 21 06:45 .
+drwxrwxr-x 28 root root 4096 Dec 21 04:37 ..
+-rw-rw-r--  1 root root  206 Dec 21 06:45 myapp-1.0.0.tar.gz
+-rw-r--r--  1 root root 1805 Dec  3 19:41 README.md
+-rw-r--r--  1 root root  340 Dec  3 19:41 upload.sh
+
+### Шаг 2-3. Загрузка в myapp-local/myapp/1.0.0/
+$ curl -u admin:*** -T myapp-1.0.0.tar.gz http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz
+{
+  "repo" : "myapp-local",
+  "path" : "/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "created" : "2026-12-21T11:45:35.408Z",
+  "createdBy" : "admin",
+  "downloadUri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz",
+  "mimeType" : "application/x-gzip",
+  "size" : "206",
+  "checksums" : {
+    "sha1" : "17afb58d76c55358d6265a60ede503250b712344",
+    "md5" : "742ee731d19d1742795ebbc4a097c2a5",
+    "sha256" : "835fbc596861a7831d4c86cef9dbcfb23b824f68a0ed2ecac676dde1d499e767"
+  },
+  "originalChecksums" : {
+    "sha256" : "835fbc596861a7831d4c86cef9dbcfb23b824f68a0ed2ecac676dde1d499e767"
+  },
+  "uri" : "http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz"
+}
+HTTP_CODE:201
+
+
+РЕЗУЛЬТАТ: артефакт опубликован (код 201). Artifactory посчитал контрольные суммы при загрузке (см. JSON выше).

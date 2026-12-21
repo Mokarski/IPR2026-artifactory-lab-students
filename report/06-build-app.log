@@ -1,0 +1,25 @@
+=== Задание 6. Собираем приложение и архив ===
+Дата: 2026-12-21 06:44:23
+Хост: http://localhost:8081
+
+### Шаг 2. Создаём приложение
+Созданы файлы:
+total 16
+drwxrwxr-x 2 root root 4096 Dec 21 06:44 .
+drwxr-xr-x 3 root root 4096 Dec 21 06:44 ..
+-rw-rw-r-- 1 root root   26 Dec 21 06:44 main.py
+-rw-rw-r-- 1 root root    6 Dec 21 06:44 VERSION
+
+### Шаг 3. Упаковка
+$ tar -czf myapp-1.0.0.tar.gz -C myapp .
+
+### Шаг 4. Проверка архива
+$ ls -la myapp-1.0.0.tar.gz
+-rw-rw-r-- 1 root root 206 Dec 21 06:44 task06-build-app/myapp-1.0.0.tar.gz
+
+$ tar -tzf myapp-1.0.0.tar.gz
+./
+./main.py
+./VERSION
+
+РЕЗУЛЬТАТ: архив создан, внутри ./main.py и ./VERSION.

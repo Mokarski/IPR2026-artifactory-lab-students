@@ -1,0 +1,63 @@
+name: Publish to Artifactory
+
+on:
+  workflow_dispatch:          # ручной запуск: вкладка Actions -> Run workflow
+    inputs:
+      version:
+        description: 'Версия для публикации (например 1.3.0)'
+        required: true
+        default: '1.3.0'
+
+jobs:
+  publish-and-deploy:
+    # self-hosted runner стоит на машине со стендом: Artifactory доступен
+    # по localhost. Для облака замените на: runs-on: ubuntu-latest
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Шаг 1. Упаковка (как в pro02)
+        run: |
+          VERSION="${{ inputs.version }}"
+          echo "VERSION -> $VERSION"
+          tar -czf "myapp-${VERSION}.tar.gz" -C ./task06-build-app/myapp .
+          sha256sum "myapp-${VERSION}.tar.gz"
+
+      - name: Шаг 2. Публикация в myapp-local
+        run: |
+          VERSION="${{ inputs.version }}"
+          HTTP=$(curl -s -o /dev/null -w '%{http_code}' \
+            -u "$ART_USER:$ART_PASS" \
+            -T "myapp-${VERSION}.tar.gz" \
+            "${ART_URL}/myapp-local/myapp/${VERSION}/myapp-${VERSION}.tar.gz")
+          echo "HTTP-код: $HTTP (ожидаем 201)"
+          test "$HTTP" = "201"
+
+      - name: Шаг 3. Проверка целостности (sha256 с сервера)
+        run: |
+          VERSION="${{ inputs.version }}"
+          LOCAL=$(sha256sum "myapp-${VERSION}.tar.gz" | awk '{print $1}')
+          REMOTE=$(curl -s -u "$ART_USER:$ART_PASS" \
+            "${ART_URL}/api/storage/myapp-local/myapp/${VERSION}/myapp-${VERSION}.tar.gz" \
+            | grep -o '"sha256" *: *"[a-f0-9]*"' | head -1 \
+            | sed 's/.*"\([a-f0-9]\{64\}\)".*/\1/')
+          echo "локально:  $LOCAL"
+          echo "на сервере: $REMOTE"
+          test "$LOCAL" = "$REMOTE"
+
+      - name: Шаг 4. Деплой последней версии (как в pro03)
+        run: |
+          mkdir -p deploy
+          LAST=$(curl -s -u "$ART_USER:$ART_PASS" \
+            "${ART_URL}/api/storage/myapp-local/myapp/" | grep -o '[0-9]*\.[0-9]*\.[0-9]*' | sort -V | tail -1)
+          echo "Последняя версия: $LAST"
+          curl -s -u "$ART_USER:$ART_PASS" \
+            -o "myapp-${LAST}.tar.gz" \
+            "${ART_URL}/myapp-local/myapp/${LAST}/myapp-${LAST}.tar.gz"
+          tar -xzf "myapp-${LAST}.tar.gz" -C deploy
+          echo "deploy/VERSION: $(cat deploy/VERSION)"
+
+        env:
+          ART_USER: ${{ secrets.ARTIFACTORY_USER }}
+          ART_PASS: ${{ secrets.ARTIFACTORY_PASSWORD }}
+          ART_URL:  ${{ secrets.ARTIFACTORY_URL }}

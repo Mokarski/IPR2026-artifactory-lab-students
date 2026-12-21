@@ -1,0 +1,18 @@
+=== Задание 9. Скачивание артефакта ===
+Дата: 2026-12-21 06:56:03
+Хост: http://localhost:8081
+
+### Шаг 2. Скачиваем
+$ curl -u admin:*** -O http://localhost:8081/artifactory/myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz
+
+### Шаг 3. Проверяем
+$ ls -la myapp-1.0.0.tar.gz
+-rw-rw-r-- 1 root root 206 Dec 21 06:56 myapp-1.0.0.tar.gz
+
+### Шаг 4 (по желанию). Внутрь не распаковывая
+$ tar -tzf myapp-1.0.0.tar.gz
+./
+./main.py
+./VERSION
+
+РЕЗУЛЬТАТ: файл скачан тем же URL, что и загрузка (PUT -> GET).

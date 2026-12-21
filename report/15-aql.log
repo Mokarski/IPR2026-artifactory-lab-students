@@ -1,0 +1,78 @@
+=== Задание 15. Поиск по хранилищу (AQL) ===
+Дата: 2026-12-21 07:04:20
+Хост: http://localhost:8081
+
+### Шаг 1. Все файлы myapp в репозитории
+$ curl -u admin:*** -X POST -H 'Content-Type: text/plain' \
+     -d 'items.find({"repo": "myapp-local", "name": {"$match": "myapp*"}})' \
+     http://localhost:8081/artifactory/api/search/aql
+
+{
+"results" : [ {
+  "repo" : "myapp-local",
+  "path" : "myapp/1.0.0",
+  "name" : "myapp-1.0.0.tar.gz",
+  "type" : "file",
+  "size" : 206,
+  "created" : "2026-12-21T11:45:35.408Z",
+  "created_by" : "admin",
+  "modified" : "2026-12-21T11:45:35.408Z",
+  "modified_by" : "admin",
+  "updated" : "2026-12-21T11:45:35.662Z"
+},{
+  "repo" : "myapp-local",
+  "path" : "myapp/1.0.1",
+  "name" : "myapp-1.0.1.tar.gz",
+  "type" : "file",
+  "size" : 213,
+  "created" : "2026-12-21T11:58:25.924Z",
+  "created_by" : "admin",
+  "modified" : "2026-12-21T11:58:25.924Z",
+  "modified_by" : "admin",
+  "updated" : "2026-12-21T11:58:25.954Z"
+},{
+  "repo" : "myapp-local",
+  "path" : "myapp/1.0.1-checked",
+  "name" : "myapp-1.0.1.tar.gz",
+  "type" : "file",
+  "size" : 213,
+  "created" : "2026-12-21T12:03:34.384Z",
+  "created_by" : "admin",
+  "modified" : "2026-12-21T12:03:34.384Z",
+  "modified_by" : "admin",
+  "updated" : "2026-12-21T12:03:34.406Z"
+} ],
+"range" : {
+  "start_pos" : 0,
+  "end_pos" : 3,
+  "total" : 3
+}
+}
+
+
+### Шаг 2. Только версия 1.0.0 (условие по пути)
+$ items.find({"repo": "myapp-local", "path": {"$match": "myapp/1.0.0*"}})
+
+{
+"results" : [ {
+  "repo" : "myapp-local",
+  "path" : "myapp/1.0.0",
+  "name" : "myapp-1.0.0.tar.gz",
+  "type" : "file",
+  "size" : 206,
+  "created" : "2026-12-21T11:45:35.408Z",
+  "created_by" : "admin",
+  "modified" : "2026-12-21T11:45:35.408Z",
+  "modified_by" : "admin",
+  "updated" : "2026-12-21T11:45:35.662Z"
+} ],
+"range" : {
+  "start_pos" : 0,
+  "end_pos" : 1,
+  "total" : 1
+}
+}
+
+
+РЕЗУЛЬТАТ: второй запрос возвращает ровно один файл — myapp/1.0.0/myapp-1.0.0.tar.gz.
+Этот AQL-запрос — в отчёт.

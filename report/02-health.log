@@ -1,0 +1,95 @@
+=== Задание 2. Ожидание готовности ===
+Дата: 2026-12-21 04:43:38
+Хост: http://localhost:8081
+
+Проверяем http://localhost:8082/router/api/v1/system/health каждые 30 секунд (первые запуски занимают 3-7 минут).
+
+Попытка 1: код 000000 — сервис ещё не готов, жду 30 секунд... (docker compose logs -f — чтобы смотреть внутрь)
+Попытка 2: код 000000 — сервис ещё не готов, жду 30 секунд... (docker compose logs -f — чтобы смотреть внутрь)
+Попытка 3: код 503 — сервис ещё не готов, жду 30 секунд... (docker compose logs -f — чтобы смотреть внутрь)
+Попытка 4: код 503 — сервис ещё не готов, жду 30 секунд... (docker compose logs -f — чтобы смотреть внутрь)
+Попытка 5: код 200 — сервис готов.
+
+### Итог health-проверки
+$ curl http://localhost:8082/router/api/v1/system/health
+HTTP-код: 200
+{
+	"router": {
+		"node_id": "c37f3c16486c",
+		"state": "HEALTHY",
+		"message": "OK",
+		"required_service_types": [
+			"jfrt",
+			"jfac",
+			"jfmd",
+			"jffe",
+			"jfob",
+			"jfcfg",
+			"jfevt",
+			"jftpl",
+			"jfbus"
+		]
+	},
+	"services": [
+		{
+			"service_id": "jfac@01mabzsnpkqj1c13z01hkt01ec",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jfbus@01mabzredsdpsb1sh1netm0djt",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jfcfg@01mabzsnpkqj1c13z01hkt01ec",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jfevt@01mabzsnpkqj1c13z01hkt01ec",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jffe@01mabzsnpkqj1c13z01hkt01ec",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jfmd@01mabzsbtzv57afdra81rwmsd5",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jfob@01mabzredsdpsb1sh1netm0djt",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jfrt@01mabztan6f5rd1ffrwsw60mk1",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		},
+		{
+			"service_id": "jftpl@0000",
+			"node_id": "c37f3c16486c",
+			"state": "HEALTHY",
+			"message": "OK"
+		}
+	]
+}
+
+### Проверка UI
+$ curl -o /dev/null -w '%{http_code}' http://localhost:8082/ui/
+HTTP-код: 200
+
+РЕЗУЛЬТАТ: health=200, UI=200 — стенд готов.

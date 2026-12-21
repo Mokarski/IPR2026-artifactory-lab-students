@@ -1,0 +1,32 @@
+=== Pro 1. Retention: чистка старых версий ===
+Дата: 2026-12-21 08:46:49
+Хост: http://localhost:8081/artifactory
+
+Пароль администратора Artifactory (из задания 3): 
+### Шаг 1. Текущий список версий (перед чисткой)
+  1.0.0
+  1.0.1
+  1.0.2
+  1.0.3
+  1.0.4
+Всего версий вида X.Y.Z: 5
+
+### Шаг 2. Удаляем все версии, кроме последних 2 (пропуск 1 - пароль, пропуск 2 - метод DELETE)
+  DELETE myapp/1.0.0/ -> HTTP 204
+  DELETE myapp/1.0.1/ -> HTTP 204
+  DELETE myapp/1.0.2/ -> HTTP 204
+
+### Шаг 3. Проверка: что осталось в myapp-local/myapp/
+  /1.0.1-checked
+  /1.0.3
+  /1.0.4
+  http://localhost:8081/artifactory/api/storage/myapp-local/myapp
+
+РЕЗУЛЬТАТ: остались только последние 2 версий:
+  1.0.3
+  1.0.4
+
+Проверочная команда из README:
+  curl -s -u admin:*** http://localhost:8081/artifactory/api/storage/myapp-local/myapp/ | grep uri
+
+В отчёт: этот лог и скриншот при необходимости.

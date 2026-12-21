@@ -1,0 +1,31 @@
+=== Задание 4. Создание репозитория в интерфейсе ===
+Дата: 2026-12-21 06:39:46
+Хост: http://localhost:8081
+
+Репозиторий создаётся мышкой в интерфейсе (в бесплатной версии API на это запрещён):
+
+  1. http://localhost:8082 -> шестерёнка (Administration) -> Repositories
+  2. Add Repositories -> Local Repository
+  3. Тип пакетов: Generic
+  4. Repository Key: myapp-local
+  5. Save & Finish
+
+Сделайте скриншот списка репозиториев — в отчёт (report/04-repo-ui.png).
+
+### Автопроверка: репозиторий появился?
+$ curl -u admin:*** http://localhost:8081/artifactory/api/repositories
+[ {
+  "key" : "example-repo-local",
+  "description" : "Example artifactory repository",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/example-repo-local",
+  "packageType" : "Generic"
+}, {
+  "key" : "myapp-local",
+  "description" : "",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/myapp-local",
+  "packageType" : "Generic"
+} ]
+
+РЕЗУЛЬТАТ: myapp-local найден в списке репозиториев.

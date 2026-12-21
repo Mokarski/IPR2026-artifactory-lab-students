@@ -1,0 +1,29 @@
+=== Задание 5. Список репозиториев через API ===
+Дата: 2026-12-21 06:42:32
+Хост: http://localhost:8081
+
+### Шаг 1. Запрос
+$ curl -u admin:*** http://localhost:8081/artifactory/api/repositories
+[ {
+  "key" : "example-repo-local",
+  "description" : "Example artifactory repository",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/example-repo-local",
+  "packageType" : "Generic"
+}, {
+  "key" : "myapp-local",
+  "description" : "",
+  "type" : "LOCAL",
+  "url" : "http://localhost:8081/artifactory/myapp-local",
+  "packageType" : "Generic"
+} ]
+
+### Шаг 2. Разбор ответа
+В списке есть блок с "key" : "myapp-local" — репозиторий создан.
+
+### Шаг 3 (справка). Создание репозитория через API
+Команда вида:
+  curl -u admin:*** -X PUT -H 'Content-Type: application/json' \
+       -d '{"rclass":"local","packageType":"generic"}' \
+       http://localhost:8081/artifactory/api/repositories/test-api-local
+Ответ в бесплатной версии: 'This REST API is available only in Artifactory Pro' — это НЕ ошибка.
