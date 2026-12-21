@@ -74,11 +74,11 @@
 OSS-версия не позволяет продолжать работу со стандартным паролем: платформа
 требует сменить пароль администратора на экране «Reset Admin Password».
 
-![Онбординг-мастер Artifactory OSS](screenshots/Start_JFrog2.PNG)
+![Онбординг-мастер Artifactory OSS](/screenshots/Start_JFrog2.PNG)
 
-![Reset Admin Password — смена пароля по требованию платформы](screenshots/Start_JFrog3.PNG)
+![Reset Admin Password — смена пароля по требованию платформы](/screenshots/Start_JFrog3.PNG)
 
-![Welcome To JFrog Platform — переход к созданию репозитория](screenshots/Start_JFrog4.PNG)
+![Welcome To JFrog Platform — переход к созданию репозитория](/screenshots/Start_JFrog4.PNG)
 
 ---
 
@@ -88,11 +88,11 @@ OSS-версия не позволяет продолжать работу со 
 запрещён): Administration -> Repositories -> New Local Repository,
 тип пакета **Generic**, ключ **myapp-local**, Include Patterns `**/*`.
 
-![Packages до загрузки артефактов — пусто](screenshots/Start_JFrog5.PNG)
+![Packages до загрузки артефактов — пусто](/screenshots/Start_JFrog5.PNG)
 
-![Форма New Local Repository: ключ myapp-local](screenshots/Start_JFrog6.PNG)
+![Форма New Local Repository: ключ myapp-local](/screenshots/Start_JFrog6.PNG)
 
-![Список репозиториев: myapp-local, Local](screenshots/Start_JFrog7_repo_list.PNG)
+![Список репозиториев: myapp-local, Local](/screenshots/Start_JFrog7_repo_list.PNG)
 
 ---
 
@@ -103,7 +103,7 @@ OSS-версия не позволяет продолжать работу со 
 создание репозитория через REST (`PUT /api/repositories/...`) доступно
 только в Artifactory Pro — в OSS это не ошибка, а ограничение лицензии.
 
-![Автопроверка репозитория через API](screenshots/task05_.PNG)
+![Автопроверка репозитория через API](/screenshots/task05_.PNG)
 
 ---
 
@@ -121,7 +121,7 @@ OSS-версия не позволяет продолжать работу со 
 `myapp-local/myapp/1.0.0/myapp-1.0.0.tar.gz`. Сервер отвечает **HTTP 201**,
 в ответе — размер (206 байт), контрольные суммы SHA-1/MD5/SHA-256 и адрес скачивания.
 
-![Репозиторий myapp-local в разделе Artifacts](screenshots/TASK07.PNG)
+![Репозиторий myapp-local в разделе Artifacts](/screenshots/TASK07.PNG)
 
 ---
 
@@ -131,7 +131,7 @@ OSS-версия не позволяет продолжать работу со 
 myapp-1.0.0.tar.gz`; панель Info показывает File URL и автора загрузки
 (Deployed By: admin).
 
-![Дерево артефакта и панель Info](screenshots/task08.PNG)
+![Дерево артефакта и панель Info](/screenshots/task08.PNG)
 
 ---
 
@@ -163,7 +163,7 @@ myapp-1.0.0.tar.gz`; панель Info показывает File URL и авто
 сосуществуют `1.0.0` (206 байт) и `1.0.1` (213 байт), причём раскрыто
 содержимое обоих архивов — видно, что изменился только `VERSION`.
 
-![Две версии артефакта и их содержимое](screenshots/task11.PNG)
+![Две версии артефакта и их содержимое](/screenshots/task11.PNG)
 
 ---
 
