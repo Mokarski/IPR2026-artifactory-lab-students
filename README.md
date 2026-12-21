@@ -129,3 +129,6 @@ cd artifactory-lab-students
 - `401 Unauthorized` — не тот пароль (нужен заданный при первом входе).
 - `400 ... Artifactory Pro` — функция только в платной версии, нормально.
 - Начать заново: `docker compose down -v && docker compose up -d`.
+
+## Скрипты для выполнения лежат в папке Artifactory
+## Скрипты Отчеты в папке 0_report
