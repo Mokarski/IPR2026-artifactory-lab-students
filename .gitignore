@@ -1,4 +1,4 @@
 .DS_Store
-myapp/
+/myapp/
 deploy/
 *.tar.gz
