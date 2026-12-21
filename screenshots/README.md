@@ -42,7 +42,8 @@
 Перед установкой полностью очищается окружение: удаляются контейнеры, тома,
 сети и образы JFrog от прошлых прогонов — стенд разворачивается «с нуля».
 
-![Очистка стенда](/0_CleanUP.PNG)
+![Очистка стенда](/screenshots/0_CleanUP.PNG)
+
 
 ---
 
@@ -52,9 +53,9 @@
 стек Artifactory: тянуться слои образа, создаётся сеть и тома, стартуют контейнеры.
 Команда `docker compose ps` подтверждает статус `Up`.
 
-![Проверка Docker и запуск стека](screenshots/1_CleanUP.PNG)
+![Проверка Docker и запуск стека](/screenshots/1_CleanUP.PNG)
 
-![Распаковка слоёв и статус контейнеров Up](screenshots/Container_UP.PNG)
+![Распаковка слоёв и статус контейнеров Up](/screenshots/Container_UP.PNG)
 
 ---
 
@@ -63,7 +64,7 @@
 В браузере открывается `http://10.128.2.204:8082`: пока сервис прогревается,
 платформа показывает страницу «JFrog Platform is warming up».
 
-![JFrog Platform is warming up](screenshots/Start_JFrog.PNG)
+![JFrog Platform is warming up](/screenshots/Start_JFrog.PNG)
 
 ---
 
