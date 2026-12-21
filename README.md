@@ -46,11 +46,12 @@
 Скрипты sh для автоматизации выполнения заданий
 
 Отчеты по прохождению заданий в папке /0_report 
-  базового уровня в файле  https://github.com/Mokarski/IPR2026-artifactory-lab-students/0_report/TASKs_01_15_Report.pdf
-  PRO уровня в файле       https://github.com/Mokarski/IPR2026-artifactory-lab-students/0_report/PRO_TASKs_01_10_Report.pdf
+  базового уровня в файле TASKs_01_15_Report.pdf https://github.com/Mokarski/IPR2026-artifactory-lab-students/tree/main/0_report/TASKs_01_15_Report.pdf
+  
+  PRO уровня в файле  PRO_TASKs_01_10_Report.pdf     https://github.com/Mokarski/IPR2026-artifactory-lab-students/tree/main/0_report/PRO_TASKs_01_10_Report.pdf
 
 Скриншоты экранов в папке /screenshots
-  https://github.com/Mokarski/IPR2026-artifactory-lab-students/screenshots
+  https://github.com/Mokarski/IPR2026-artifactory-lab-students/tree/main/screenshots
 
 Настройка для автоматизации задач в папке /.github
   https://github.com/Mokarski/IPR2026-artifactory-lab-students/tree/main/.github
